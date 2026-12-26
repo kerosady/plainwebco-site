@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaviro Construction, a sample site by Plain Web Co</title>
+<meta name="claude:search" content="A sample animated website for a made-up construction company, Kaviro. Scrolling moves a crane, a truck, a tower being built and a room being finished, and you can pick a floor to fly inside. Navy, blue and lime.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef1f6;--white:#fff;--ink:#132047;--night:#0b1330;--blue:#2740d6;--mark:#d4f25a;--soft:#4a5578}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;overflow-x:clip}
+h1,h2,h3{line-height:1;letter-spacing:-.02em;font-weight:800}
+.big{font-size:clamp(40px,7vw,104px);text-transform:uppercase}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{position:fixed;z-index:50;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{background:var(--white);font-weight:800;padding:6px 12px;border-radius:8px}
+.pill{display:flex;gap:4px;background:rgba(255,255,255,.92);border-radius:99px;padding:4px;box-shadow:0 6px 20px rgba(11,19,48,.18)}
+.pill a{text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px}.pill a:hover{background:var(--mark)}
+.quit{background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px}
+.pin{position:relative}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* 1 loader */
+#loader{position:fixed;inset:0;z-index:100;pointer-events:none}
+#loader .shade{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr)}
+#loader .shade i{background:var(--night);transition:transform .55s cubic-bezier(.7,0,.3,1)}
+#loader.out .shade i{transform:translateY(-101%)}
+#loader .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;color:#fff;transition:opacity .25s}
+#loader .wire{width:2px;height:calc(50vh - 40px);background:#fff}
+#loader .name{font-size:44px;font-weight:800;letter-spacing:.02em}.name b{color:var(--mark)}
+#loader .pct{position:absolute;left:24px;bottom:24px;font-size:64px;font-weight:800;font-variant-numeric:tabular-nums}
+#loader .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--mark);width:0}
+#loader.out .mid{opacity:0}
+
+/* 2-3 hero */
+#s-hero{height:320vh}
+#s-hero .view{background:var(--white)}
+.tower-crane{position:absolute;left:0;bottom:-2%;height:100%;width:auto;mix-blend-mode:multiply;filter:brightness(1.04)}
+.logo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+.word{font-size:clamp(56px,13vw,200px);font-weight:800;line-height:1;letter-spacing:-.01em}
+.slot{display:inline-block;width:.62em;height:.74em}
+.sub{font-size:clamp(12px,1.7vw,24px);letter-spacing:.42em;font-weight:600;margin-top:12px}
+.tag{position:absolute;right:24px;bottom:28px;max-width:260px;font-size:15px;color:var(--soft)}
+.rig{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;width:0}
+.rig .cable{flex:1;width:6px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.rig svg{display:block;flex:none}
+
+/* 4-5 truck */
+#s-truck{height:700vh}
+#s-truck .view{background:var(--white)}
+.lorry{position:absolute;inset:0;overflow:hidden}
+.lorry canvas,.lorry img{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100vw,177.8vh);aspect-ratio:16/9;filter:brightness(1.1)}
+#truck-drive{-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lorry img,#truck-doors{transform-origin:49% 42%;opacity:0}
+@media(max-aspect-ratio:1/1){.lorry canvas,.lorry img{width:150vw}}
+.deck{position:absolute;left:0;right:0;bottom:0;height:42%;background:var(--night);color:#fff;overflow:hidden}
+.track{display:flex;align-items:center;gap:8vw;height:100%;width:max-content;padding:0 6vw;will-change:transform}
+.track>*{flex:none}
+.track h2{font-size:clamp(28px,3.6vw,56px);max-width:11em}
+.track h2 em{font-style:normal;color:var(--mark)}
+.ghost{font-size:clamp(56px,9vw,140px);font-weight:800;text-transform:uppercase;white-space:nowrap}
+.ghost span{color:transparent;-webkit-text-stroke:2px #fff}
+.ghost i{font-style:normal;color:var(--mark);font-size:.4em;vertical-align:middle;padding:0 .6em}
+.card{width:240px;height:180px;border-radius:14px;padding:20px;background:#fff;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
+.card.lime{background:var(--mark)}.card.blue{background:var(--blue);color:#fff}
+.card h3{font-size:24px}
+.nums{display:flex;gap:48px}.nums b{display:block;font-size:clamp(40px,5vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--mark);color:var(--ink);text-decoration:none;font-weight:800;padding:14px 22px;border-radius:99px;border:0}
+.dark{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+
+/* 6-9 build */
+#s-build{height:900vh}
+#s-build .view{background:var(--night);color:#fff}
+.frame{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.zoom{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.65,0,.85,.5),filter .9s ease-in .2s}
+.zoom img,.zoom canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.floor{position:absolute;left:38%;width:24.2%;border:0;background:none;border-radius:10px;display:none}
+.pick .floor{display:block}
+.floor::before{content:'';position:absolute;inset:0;border-radius:inherit;background:rgba(212,242,90,.3);box-shadow:0 0 0 1px var(--mark),0 0 30px 6px rgba(212,242,90,.55),inset 0 0 24px rgba(255,235,160,.6);mix-blend-mode:screen;opacity:0;transition:opacity .2s}
+.floor:hover::before,.floor:focus-visible::before{opacity:1}
+.flying .zoom{transform:scale(6);filter:blur(9px)}
+.flying .floor::before{opacity:0}
+.copy{position:absolute;left:24px;top:18%;max-width:320px;text-shadow:0 2px 12px rgba(5,10,30,.6)}
+.copy h2{font-size:clamp(26px,3.2vw,46px)}.copy p{margin-top:12px;font-size:15px}
+.meter{position:absolute;right:24px;top:18%;text-align:right;text-shadow:0 2px 12px rgba(5,10,30,.6);min-width:200px}
+.meter .day{font-size:clamp(48px,6vw,88px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.meter ol{list-style:none;margin-top:12px;font-size:15px}.meter li{opacity:.45}.meter li.on{opacity:1;font-weight:600;color:var(--mark)}
+.copy,.meter{background:rgba(19,32,71,.82);padding:16px 18px;border-radius:14px}
+.meter .btn{margin-top:14px;text-shadow:none;display:none}
+.pick .meter ol{display:none}.pick .meter .btn{display:inline-block}
+.tunnel{position:absolute;inset:0;pointer-events:none}
+.tunnel i{position:absolute;inset:0}
+.tunnel .l,.tunnel .r{background:repeating-linear-gradient(90deg,#1b2c63 0 18px,#101b42 18px 30px,#2a3f8a 30px 36px)}
+.tunnel .t,.tunnel .b{background:repeating-linear-gradient(0deg,#16244f 0 14px,#0d1736 14px 24px)}
+
+/* 10 room */
+#s-room{height:1800vh}
+#s-room .view{background:var(--night);color:#fff}
+.roomzoom{position:absolute;inset:0;will-change:transform}
+.roomzoom>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.note{position:absolute;z-index:2;left:16px;bottom:16px;background:rgba(11,19,48,.86);border-radius:12px;padding:16px 20px;width:250px}
+.note h3{font-size:20px}.note .step{margin-top:10px;font-size:14px}.note .step b{font-size:30px;font-variant-numeric:tabular-nums}
+.note button{margin-top:10px;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600}
+.who{position:absolute;pointer-events:none;transition:opacity .4s;filter:brightness(.78) drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.soon{position:absolute;right:16px;bottom:16px;background:var(--mark);color:var(--ink);font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px}
+
+/* 11 lifting */
+#s-lift{height:320vh}
+#s-lift .view{background:var(--paper)}
+.ghostsite{position:absolute;right:4%;bottom:0;height:90%;filter:grayscale(1) contrast(.8) brightness(1.5);opacity:.28}
+.stripe{position:absolute;top:-10%;bottom:-10%;left:58%;width:14vw;background:var(--blue);transform:skewX(-14deg)}
+.lift-copy{position:absolute;left:5vw;top:20%}
+.lift-copy h2 em{font-style:normal;color:var(--blue);display:block}
+.row{position:absolute;left:5vw;right:5vw;bottom:8%;display:flex;flex-wrap:wrap;gap:clamp(20px,6vw,90px);border-top:2px solid var(--ink);padding-top:16px}
+.row b{display:block;font-size:clamp(30px,4vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.loader-v{position:absolute;bottom:18%;width:min(52vw,640px)}
+.wipe{position:absolute;inset:0;background:var(--mark)}
+
+/* 12-15 */
+.sec{position:relative;padding:14vh 5vw;min-height:100vh;min-height:100svh}
+.fleet{background:var(--white);overflow:hidden}
+.fleet h2 em{font-style:normal;color:var(--blue);display:block}
+.fleet img{display:block;width:min(100%,760px);margin:3vh auto;position:relative}
+.fleet .row,.stats .row{position:static}
+.stats{background:var(--night);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-content:center}
+.huge{font-size:clamp(120px,24vw,360px);font-weight:800;line-height:.85;letter-spacing:-.04em}
+.stats dl div{display:flex;justify-content:space-between;border-bottom:1px solid #33427a;padding:14px 0;gap:16px}
+.stats dt{color:#c9d0ea}.stats dd{font-weight:800;font-size:24px}
+.line{grid-column:1/-1;display:flex;justify-content:space-between;border-top:2px solid var(--mark);padding-top:12px;font-size:14px;flex-wrap:wrap;gap:8px}
+.stack{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;gap:5vw;padding:12vh 5vw;box-shadow:0 -12px 30px rgba(11,19,48,.25)}
+.stack.one{background:var(--mark)}.stack.two{background:var(--ink);color:#fff}
+.stack img{height:72%;width:auto;max-width:46%;object-fit:cover;aspect-ratio:3/4;border-radius:12px}
+.stack svg{height:80%;max-width:52%;flex:1}
+.stack p{margin-top:16px;max-width:30em}
+.end{background:var(--mark);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;overflow:hidden}
+.end h2 em{font-style:normal;color:var(--blue)}
+.hang{position:absolute;right:12vw;top:0;transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate;display:flex;flex-direction:column;align-items:center}
+.hang .cable{width:8px;height:30vh;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.hang .btn{background:var(--ink);color:#fff;margin-top:8px}
+@keyframes swing{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.fine{background:var(--night);color:#c9d0ea;font-size:14px;padding:24px 5vw}
+
+@media(max-width:760px){
+.pill{display:none}
+.tower-crane{opacity:.55}
+.tag{left:16px;background:rgba(255,255,255,.92);padding:8px 10px;border-radius:8px}
+.deck{height:44%}
+.card{width:200px;height:160px}
+.copy{top:64px;left:16px;right:16px;max-width:none}.copy p{display:none}
+.meter{top:auto;bottom:16px;right:16px}
+.stats{grid-template-columns:1fr}
+.stack{flex-direction:column;justify-content:center}.stack img{height:40%;max-width:100%}.stack svg{max-width:100%;flex:none;height:44%}
+.stripe{left:64%;width:30vw}
+.lift-copy{top:14%}
+.roomzoom>*{object-position:30% 50%}
+.loader-v{width:86vw;bottom:30%}
+.hang{right:8vw;transform:scale(.7)}.hang .cable{height:16vh}.end .big{margin-top:26vh}
+.row{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){#loader{display:none}.hang{animation:none}.zoom{transition:none}}
+</style>
+</head><body>
+
+<header class="top">
+<span class="brand">KAV<b style="color:var(--blue)">I</b>RO</span>
+<nav class="pill" aria-label="Page"><a href="#s-truck">What we do</a><a href="#s-build">The tower</a><a href="#s-room">Inside</a><a href="#s-lift">Fleet</a></nav>
+<a class="quit" href="index.html#prices">Back to Plain Web Co</a>
+</header>
+
+<div id="loader" aria-hidden="true">
+<div class="shade"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="mid"><div class="wire"></div><div class="name">KAV<b>I</b>RO</div><div>Construction group</div><div class="pct">0%</div><div class="bar"></div></div>
+</div>
+
+<main>
+<section class="pin" id="s-hero" aria-label="Kaviro Construction Group"><div class="view">
+<img class="tower-crane" src="crane.jpg" alt="">
+<div class="logo"><h1 class="word" aria-label="Kaviro">KAV<span class="slot"></span>RO</h1><div class="sub">CONSTRUCTION GROUP</div></div>
+<div class="rig" aria-hidden="true"><div class="cable"></div>
+<svg class="hook" viewBox="0 0 60 92"><path d="M16 0h28l8 16v22l-10 10H18L8 38V16z" fill="#2740d6"/><circle cx="30" cy="24" r="9" fill="#132047"/><path d="M30 48v12c14 0 16 28-2 28-10 0-14-8-13-14" fill="none" stroke="#132047" stroke-width="8" stroke-linecap="round"/></svg>
+<svg class="sling" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M50 0 4 60M50 0 30 60M50 0 70 60M50 0 96 60" stroke="#132047" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>
+<svg class="crate" viewBox="0 0 100 100"><rect width="100" height="100" rx="3" fill="#132047"/><path d="M4 18h92M4 82h92M18 4v92M82 4v92" stroke="#35477f" stroke-width="3"/><path d="M28 16h44v15H58v38h14v15H28V69h14V31H28z" fill="#d4f25a"/></svg>
+</div>
+<p class="tag">We pour, lift and build the structures that hold cities up.</p>
+</div></section>
+
+<section class="pin" id="s-truck" aria-label="What we do"><div class="view">
+<div class="lorry" role="img" aria-label="A Kaviro truck drives in, turns, and opens its rear doors"><canvas id="truck-drive" width="640" height="360"></canvas><canvas id="truck-doors" width="640" height="360"></canvas></div>
+<div class="deck"><div class="track">
+<h2>We engineer, lift and build the <em>structures</em> that hold cities up.</h2>
+<svg width="260" height="190" viewBox="0 0 260 190" fill="none" stroke="#fff" stroke-width="2" role="img" aria-label="Drawing of a steel beam section"><path d="M50 30h160v20h-68v90h68v20H50v-20h68V50H50z"/><path d="M50 14h160M50 8v12M210 8v12M230 30v130M224 30h12M224 160h12" stroke="#d4f25a"/><text x="130" y="185" fill="#c9d0ea" stroke="none" font-size="13" text-anchor="middle">Beam section HEB 300</text></svg>
+<div class="ghost">Steel structures<i>&#9632;</i><span>Concrete</span><i>&#9632;</i>Civil</div>
+<div class="card"><h3>Steel structures</h3><p>Frames, beams and roofs.</p></div>
+<div class="card lime"><h3>Concrete</h3><p>Foundations to the top slab.</p></div>
+<div class="card blue"><h3>Civil works</h3><p>Roads, drainage and site prep.</p></div>
+<div class="nums"><div><b data-to="120">0</b>projects</div><div><b data-to="17">0</b>years</div><div><b data-to="86">0</b>people</div></div>
+<div><h2>Got something heavy to <em>raise?</em></h2><p style="margin-top:18px"><a class="btn" href="index.html#contact">Start a project</a></p></div>
+</div></div>
+<div class="dark"></div>
+</div></section>
+
+<section class="pin" id="s-build" aria-label="The tower, from empty lot to finished"><div class="view">
+<div class="frame"><div class="zoom"></div></div>
+<div class="copy"><h2>From an empty lot to a 12-storey tower.</h2><p>Scroll to watch it go up. When it is finished, choose a floor to step inside.</p></div>
+<div class="meter"><div class="day">001</div><div class="lbl">days on site</div>
+<ol><li>01 Groundworks</li><li>02 Concrete frame</li><li>03 Facade and glass</li><li>04 Handover</li></ol>
+<button class="btn" type="button" id="stepin">Step inside</button></div>
+<div class="tunnel" aria-hidden="true"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i></div>
+<div class="dark"></div>
+</div></section>
+
+<section class="pin" id="s-room" aria-label="Inside, one floor being finished"><div class="view">
+<div class="roomzoom"></div>
+<div class="note"><h3>From bare slab to handover</h3><div class="step">Step <b>01</b> of 14</div><button type="button" id="out">Back to the building</button></div>
+<div class="dark"></div>
+</div></section>
+
+<section class="pin" id="s-lift" aria-label="Our machines"><div class="view">
+<img class="ghostsite" src="stage-6.jpg" alt="">
+<div class="stripe"></div>
+<div class="lift-copy"><p>Built for the</p><h2 class="big"><em>Heavy</em>lifting.</h2></div>
+<div class="row"><div><b>38</b>machines</div><div><b>24/7</b>site support</div><div><b>6.2</b>tonne hook load</div><div><b>02</b>yards</div></div>
+<div class="wipe"></div>
+<div class="loader-v"></div>
+</div></section>
+
+<section class="sec fleet" aria-label="Own fleet, own crews">
+<h2 class="big">Own fleet.<em>Own crews.</em></h2>
+<img id="fleetpic" src="truck.png" alt="A navy Kaviro truck with lime stripes">
+<div class="row"><div><b data-to="38">0</b>machines</div><div><b data-to="11">0</b>trucks</div><div><b data-to="6">0</b>tower cranes</div><div><b data-to="4812">0</b>lifts this year</div></div>
+</section>
+
+<section class="sec stats" aria-label="This year">
+<div><p>Concrete placed this year, in truck loads</p><div class="huge" data-to="304">0</div></div>
+<dl><div><dt>Concrete placed</dt><dd>1.4k m&sup3;</dd></div><div><dt>Steel lifted</dt><dd>840 t</dd></div><div><dt>Days without delay</dt><dd>45</dd></div><div><dt>Lost-time injuries</dt><dd>0</dd></div></dl>
+<div class="line"><span>Survey</span><span>Foundations</span><span>Frame</span><span>Facade</span><span>Handover</span></div>
+</section>
+
+<div>
+<section class="stack one">
+<div><h2 class="big">Con<br>crete</h2><p>Foundations, cores and slabs, poured by our own crews.</p></div>
+<img src="stage-6.jpg" alt="The finished tower at dusk">
+</section>
+<section class="stack two">
+<svg viewBox="0 0 400 420" fill="none" stroke="#d4f25a" stroke-width="2" role="img" aria-label="Line drawing of a tower crane lifting a steel beam"><path d="M60 410V40M90 410V40M60 70l30 30-30 30 30 30-30 30 30 30-30 30 30 30-30 30 30 30-30 30 30 30M10 40h370M10 60h370M90 40l20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20 20-20 20 20M75 0 10 40M75 0l230 40M75 0v40"/><path d="M290 60v150" stroke="#fff"/><path d="M230 230h120v18h-50v70h50v18H230v-18h50v-70h-50z" stroke="#fff" stroke-width="3"/><path d="m290 210-55 20m55-20 55 20" stroke="#fff"/></svg>
+<div><h2 class="big">Steel<br>erection</h2><p>Frames set bay by bay, checked and bolted the same day.</p></div>
+</section>
+</div>
+
+<section class="sec end" aria-label="Start a project">
+<div class="hang"><div class="cable"></div>
+<svg width="110" height="170" viewBox="0 0 60 92"><path d="M16 0h28l8 16v22l-10 10H18L8 38V16z" fill="#2740d6"/><circle cx="30" cy="24" r="9" fill="#d4f25a"/><path d="M30 48v12c14 0 16 28-2 28-10 0-14-8-13-14" fill="none" stroke="#132047" stroke-width="8" stroke-linecap="round"/></svg>
+<a class="btn" href="index.html#contact">Start a project</a></div>
+<h2 class="big">Got<br>something<br><em>heavy</em> to<br>raise?</h2>
+</section>
+<p class="fine">This is a sample page made by Plain Web Co. Kaviro is a made-up company, its figures are examples, and the pictures of the building are made with AI.</p>
+</main>
+
+<script type="module">
+
+// Pictures that exist so far. Add numbers and names here as they arrive.
+const HAVE = { rooms: [1, 2, 3, 4, 5], cut: ['truck', 'loader'], clips: { 1: 40, 2: 40, 3: 40, 4: 40 } };
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const span = (p, a, b) => clamp((p - a) / (b - a));
+const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+const lerp = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+const near = el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
+
+/* 1. loader */
+const loader = $('#loader');
+if (!calm && !location.hash) {
+  const start = performance.now();
+  const tick = now => {
+    const t = clamp((now - start) / 1400);
+    $('#loader .pct').textContent = Math.round(t * 100) + '%';
+    $('#loader .bar').style.width = t * 100 + '%';
+    if (t < 1) return requestAnimationFrame(tick);
+    $$('#loader .shade i').forEach((b, i) => b.style.transitionDelay = i * 60 + 'ms');
+    loader.classList.add('out'); setTimeout(() => loader.remove(), 1200);
+  };
+  requestAnimationFrame(tick);
+} else loader.remove();
+
+/* 2-3. crane lifts the letter out of the name */
+const heroEl = $('#s-hero'), slot = $('.slot'), rig = $('.rig'), logo = $('.logo'), tag = $('.tag');
+function hero(t) {
+  const p = prog(heroEl), view = heroEl.firstElementChild.getBoundingClientRect();
+  logo.style.transform = 'translate(-50%,-50%)';
+  const r = slot.getBoundingClientRect();
+  const size = r.width * 1.12;
+  const x0 = r.left + r.width / 2, y0 = r.top + r.height / 2 - view.top;
+  const up = ease(span(p, .08, .4)), mid = ease(span(p, .35, .75)), away = ease(span(p, .25, .6));
+  const s = size * lerp(1, 1.15, mid);
+  const x = lerp(x0, innerWidth / 2, mid);
+  const y = y0 - up * innerHeight * .22 + mid * innerHeight * .2;
+  logo.style.transform = `translate(-50%,calc(-50% - ${away * 40}vh))`;
+  logo.style.opacity = tag.style.opacity = 1 - away;
+  $('.hook').style.width = s * .42 + 'px';
+  $('.sling').style.width = s * .92 + 'px'; $('.sling').style.height = s * .55 + 'px';
+  $('.crate').style.width = s + 'px';
+  rig.style.left = x + 'px'; rig.style.height = y + s / 2 + 'px';
+  rig.style.transform = calm ? '' : `rotate(${Math.sin(t / 1000 * 2) * .03 * span(p, .05, .3)}rad)`;
+}
+
+/* 4-5. the truck: two moving pictures, one driving and turning, one opening its doors */
+const truckEl = $('#s-truck'), deck = $('.deck'), track = $('.track'), truckDark = $('#s-truck .dark');
+// Moving pictures are big, so each sheet loads only while its section is near and is let go afterwards.
+const HD = innerWidth >= 760, FW = HD ? 1280 : 960, FH = FW * 9 / 16;
+function sharp(img, name) {
+  img.loading = 'lazy'; img.onerror = () => { img.onerror = null; img.src = name + '.jpg'; }; img.src = name + '.avif';
+}
+function reel(c, name, section) {
+  c.sheet.onerror = () => { const u = c.sheet.getAttribute('src'); if (u && u.endsWith('.avif')) c.sheet.src = u.replace('.avif', '.jpg'); };
+  c.el.width = FW; c.el.height = FH; c.ctx = c.el.getContext('2d'); c.sheet.onload = () => c.last = -1;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) { c.sheet.removeAttribute('src'); c.last = -1; }
+    else if (!c.sheet.getAttribute('src')) c.sheet.src = `${name}-${HD ? 'hd' : 'md'}.avif`;
+  }, { rootMargin: '150% 0px' }).observe(section);
+}
+const [driveClip, doorClip] = ['drive', 'doors'].map(name => {
+  const el = $('#truck-' + name), c = { el, sheet: new Image(), ctx: el.getContext('2d'), last: -1 };
+  reel(c, 'truck-' + name, $('#s-truck'));
+  return c;
+});
+const doorPhoto = new Image(); sharp(doorPhoto, 'sharp-doors'); doorPhoto.alt = ''; doorClip.el.after(doorPhoto);
+function show(c, t) {
+  if (!c.sheet.complete || !c.sheet.naturalWidth) return;
+  const k = Math.round(clamp(t) * 29);
+  if (k !== c.last) { c.ctx.drawImage(c.sheet, k % 5 * FW, Math.floor(k / 5) * FH, FW, FH, 0, 0, FW, FH); c.last = k; }
+}
+function drive(p) {
+  const arrive = ease(span(p, 0, .12)), run = span(p, .18, .68), leave = ease(span(p, .68, .75)),
+    back = ease(span(p, .71, .78)), open = span(p, .835, .9), fly = ease(span(p, .88, .995));
+  const up = ease(span(p, .06, .14)) * (1 - ease(span(p, .68, .78)));
+  deck.style.transform = `translateY(${(1 - up) * 100}%)`;
+  track.style.transform = `translateX(${-run * Math.max(0, track.scrollWidth - innerWidth)}px)`;
+  $$('.track [data-to]').forEach(n => n.textContent = Math.round(n.dataset.to * span(run, .55, .85)));
+  show(driveClip, span(p, .1, .68));
+  show(doorClip, open);
+  // the truck rides up out of the way while the panel is showing
+  const small = innerWidth < 760 ? 1 : 1 - .22 * up, lift = -up * 21;
+  driveClip.el.style.transform = `translate(${lerp(110, 0, arrive) - leave * 130}vw, ${lift}vh) scale(${small})`;
+  driveClip.el.style.opacity = 1 - leave;
+  doorClip.el.style.opacity = back;
+  doorClip.el.style.transform = `scale(${lerp(.8, 1, back) * lerp(1, 9, fly * fly)})`;
+  doorPhoto.style.transform = doorClip.el.style.transform;
+  doorPhoto.style.opacity = back * (1 - span(p, .815, .84));
+  truckDark.style.opacity = span(p, .945, .995);
+}
+
+/* 6-9. tunnel, the tower going up, floor picker */
+const buildEl = $('#s-build'), buildView = buildEl.firstElementChild, zoom = $('.zoom'), day = $('.day'), phases = $$('.meter li');
+/* The tower is 144 frames, six to a sheet. Only the sheets around the current spot are kept unpacked,
+   and two neighbouring frames are blended so slow scrolling stays smooth. */
+const tower = document.createElement('canvas'); tower.width = 1280; tower.height = 720; zoom.append(tower);
+const pen = tower.getContext('2d'), FRAMES = 144, REACH = HD ? 2 : 1;
+const sheets = Array.from({ length: FRAMES / 6 }, (_, i) => ({ name: 'tw-' + String(i).padStart(2, '0'), img: null, bmp: null, busy: false }));
+let shown = 0, drawn = -1;
+new IntersectionObserver(([e]) => sheets.forEach(s => {
+  if (e.isIntersecting && !s.img) {
+    s.img = new Image();
+    s.img.onerror = () => { if (s.img && s.img.getAttribute('src').endsWith('.avif')) s.img.src = s.name + '.jpg'; };
+    s.img.src = s.name + '.avif';
+  } else if (!e.isIntersecting && s.img) {
+    s.img = null; if (s.bmp) s.bmp.close(); s.bmp = null; drawn = -1;
+  }
+}), { rootMargin: '150% 0px' }).observe(buildEl);
+function unpack(s) {
+  const img = s.img;
+  if (s.bmp || s.busy || !img || !img.complete || !img.naturalWidth) return;
+  s.busy = true;
+  img.decode().then(() => createImageBitmap(img)).then(b => { if (s.img === img) { s.bmp = b; drawn = -1; } else b.close(); }).catch(() => {}).finally(() => s.busy = false);
+}
+function paint(want) {
+  shown = calm || Math.abs(want - shown) > 40 ? want : shown + (want - shown) * .22;
+  if (Math.abs(want - shown) < .02) shown = want;
+  const k = Math.floor(shown), mid = Math.floor(k / 6);
+  sheets.forEach((s, i) => {
+    if (Math.abs(i - mid) <= REACH) unpack(s);
+    else if (s.bmp) { s.bmp.close(); s.bmp = null; }
+  });
+  if (Math.abs(shown - drawn) < .02) return;
+  const put = (n, alpha) => {
+    const s = sheets[Math.floor(n / 6)];
+    if (!s.bmp) return false;
+    pen.globalAlpha = alpha; pen.drawImage(s.bmp, n % 3 * 1280, Math.floor(n % 6 / 3) * 720, 1280, 720, 0, 0, 1280, 720);
+    return true;
+  };
+  if (!put(k, 1)) return;
+  const part = shown - k;
+  if (part > .02 && k < FRAMES - 1 && !put(k + 1, part)) return;
+  drawn = shown;
+}
+const still = new Image(); still.src = 'stage-6.jpg'; still.alt = ''; still.style.opacity = 0; zoom.append(still);
+const bounds = [126, 170, 215, 259, 304, 349, 396, 440, 481, 521, 560, 600, 666];
+const floors = bounds.slice(0, -1).map((top, i) => {
+  const level = bounds.length - 1 - i, b = document.createElement('button');
+  b.type = 'button'; b.className = 'floor'; b.setAttribute('aria-label', `Step inside level ${level}`);
+  b.style.top = top / 768 * 100 + '%'; b.style.height = (bounds[i + 1] - top) / 768 * 100 + '%';
+  const show = () => { day.textContent = String(level).padStart(2, '0'); $('.meter .lbl').textContent = 'level'; hovering = true; };
+  b.addEventListener('pointerenter', show); b.addEventListener('focus', show);
+  b.addEventListener('pointerleave', () => hovering = false); b.addEventListener('blur', () => hovering = false);
+  b.addEventListener('click', () => enter(b));
+  zoom.append(b); return b;
+});
+let hovering = false, flying = false;
+function build(p) {
+  const t = ease(span(p, 0, .13));
+  const open = lerp(.14, 1.25, t) * 50;
+  const [a, b, c, d] = [50 - open, 50 + open, 50 - open, 50 + open];
+  $('.tunnel').style.display = t < 1 ? '' : 'none';
+  $('.tunnel .t').style.clipPath = `polygon(0 0,100% 0,${b}% ${c}%,${a}% ${c}%)`;
+  $('.tunnel .b').style.clipPath = `polygon(0 100%,100% 100%,${b}% ${d}%,${a}% ${d}%)`;
+  $('.tunnel .l').style.clipPath = `polygon(0 0,${a}% ${c}%,${a}% ${d}%,0 100%)`;
+  $('.tunnel .r').style.clipPath = `polygon(100% 0,${b}% ${c}%,${b}% ${d}%,100% 100%)`;
+  $('#s-build .dark').style.opacity = 1 - span(p, 0, .05);
+  // two videos of the tower coming down, played backwards: the concrete goes up, then the glass goes on
+  const q = span(p, .17, .81);
+  paint(q * (FRAMES - 1));
+  still.style.opacity = span(p, .81, .84);
+  const done = p > .84;
+  buildView.classList.toggle('pick', done);
+  if (!(done && hovering)) {
+    day.textContent = String(Math.round(1 + q * 639)).padStart(3, '0');
+    $('.meter .lbl').textContent = 'days on site';
+  }
+  const phase = q < .1 ? 0 : q < .67 ? 1 : q < .94 ? 2 : 3;
+  phases.forEach((li, i) => li.classList.toggle('on', i === phase));
+}
+const roomEl = $('#s-room');
+const jump = (el, into = 0) => scrollTo({ top: el.getBoundingClientRect().top + scrollY + into * (el.offsetHeight - innerHeight), behavior: 'instant' });
+function enter(floor) {
+  if (flying) return; flying = true;
+  const z = zoom.getBoundingClientRect(), r = floor.getBoundingClientRect();
+  zoom.style.transformOrigin = `${r.left + r.width / 2 - z.left}px ${r.top + r.height / 2 - z.top}px`;
+  buildView.classList.add('flying');
+  setTimeout(() => {
+    jump(roomEl, .06); arrived = performance.now();
+    buildView.classList.remove('flying'); flying = false; $('#out').focus({ preventScroll: true });
+  }, calm ? 0 : 1100);
+}
+$('#stepin').addEventListener('click', () => enter(floors[5]));
+$('#out').addEventListener('click', () => jump(buildEl, .9));
+
+/* 10. the room gets finished */
+const rz = $('.roomzoom');
+function drawnRoom(step) {
+  // Stand-in until the room pictures arrive: 0 bare shell ... 4 furnished.
+  const wall = step < 1 ? '#8d93a3' : '#e9ebf2', floor = step < 2 ? '#7c8090' : '#b88a5c';
+  let s = `<rect width="1376" height="768" fill="${wall}"/><path d="M0 0h1376L880 250H500z" fill="#d9dce6"/><path d="M0 768 500 520h380l496 248z" fill="${floor}"/><path d="M880 250 1376 0v768L880 520z" fill="#20346f"/><path d="M1000 190v390M1130 126v518M1260 62v646M880 385l496 0" stroke="#0b1330" stroke-width="10"/><rect x="560" y="300" width="260" height="190" fill="#3550a8" stroke="#0b1330" stroke-width="8"/>`;
+  if (step < 1) s += `<path d="m190 680 60-400 30 0 90 390M215 560h120M232 450h85M248 360h55" stroke="#dfe3ee" stroke-width="10" fill="none"/><rect x="420" y="560" width="70" height="70" fill="#dfe3ee"/><ellipse cx="760" cy="650" rx="70" ry="22" fill="none" stroke="#23283a" stroke-width="12"/>`;
+  if (step >= 3) s += `<path d="M0 230h180l260 90v230L0 700z" fill="#fff"/><path d="M230 520h260l60 40v90H260l-30-30z" fill="#f4f5f9" stroke="#c9ceda" stroke-width="4"/>`;
+  if (step >= 4) s += `<path d="M590 530h230l30 30H560z" fill="#132047"/><path d="M600 560v70M815 560v70" stroke="#132047" stroke-width="14"/>` + [300, 380, 460].map(x => `<circle cx="${x}" cy="640" r="26" fill="#132047"/><path d="M${x} 660v70" stroke="#132047" stroke-width="10"/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 768" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+}
+const roomPics = HAVE.rooms.length ? HAVE.rooms.map(n => HAVE.clips[n] ? `<canvas width="640" height="360" data-room="${n}"></canvas>` : `<img src="room-${n}.jpg" alt="">`) : [0, 1, 2, 3, 4].map(drawnRoom);
+rz.innerHTML = roomPics.join('');
+const layers = [...rz.children];
+// A clip is a moving picture: its frames sit in one sheet, five across, and scrolling picks the frame.
+const clips = layers.map(el => {
+  const n = el.dataset.room;
+  if (!n) return null;
+  const c = { sheet: new Image(), frames: HAVE.clips[n], ctx: el.getContext('2d'), last: -1 };
+  c.el = el; reel(c, 'clip-' + n, $('#s-room'));
+  return c;
+});
+clips.forEach((c, i) => {
+  if (!c) return;
+  c.photo = new Image(); sharp(c.photo, `sharp-clip-${layers[i].dataset.room}`); c.photo.alt = '';
+  c.el.after(c.photo);
+});
+const weights = clips.map(c => c ? 4 : 1), total = weights.reduce((a, b) => a + b, 0);
+if (!HAVE.rooms.length) roomEl.firstElementChild.insertAdjacentHTML('beforeend', '<span class="soon">Room pictures coming</span>');
+const crew = [['worker', '22%', .3, .66, '36%', '10%'], ['manager', '42%', .68, 1.01, '60%', '5%']].filter(c => HAVE.cut.includes(c[0])).map(([n, left, a, b, tall, up]) => {
+  const im = new Image(); im.src = n + '.png'; im.alt = ''; im.className = 'who'; Object.assign(im.style, { left, height: tall, bottom: up }); roomEl.firstElementChild.append(im); return { im, a, b };
+});
+let arrived = 0;
+function room(p, t) {
+  const at = span(p, .05, .93) * total;
+  let start = 0;
+  layers.forEach((l, i) => {
+    l.style.opacity = i === 0 ? 1 : clamp((at - start) / .5);
+    const c = clips[i], u = (at - start) / weights[i];
+    if (c) c.photo.style.opacity = l.style.opacity * (1 - clamp((u - .22) / .08));
+    if (c && c.sheet.complete && c.sheet.naturalWidth) {
+      const k = Math.round(clamp((u - .26) / .74) * (c.frames - 1));
+      if (k !== c.last) { c.ctx.drawImage(c.sheet, k % 5 * FW, Math.floor(k / 5) * FH, FW, FH, 0, 0, FW, FH); c.last = k; }
+    }
+    start += weights[i];
+  });
+  const settle = 1 - ease(clamp((t - arrived) / 900));
+  const scale = 1.02 + p * .06 + settle * .3 + (1 - span(p, 0, .08)) * .12;
+  rz.style.transform = `scale(${scale})`;
+  rz.style.filter = settle > .01 ? `blur(${settle * 10}px)` : 'none';
+  $('#s-room .dark').style.opacity = Math.max(0, .8 - span(p, 0, .06));
+  $('.note b').textContent = String(Math.round(1 + span(p, .065, 1) * 13)).padStart(2, '0');
+  crew.forEach(c => c.im.style.opacity = p > c.a && p < c.b ? 1 : 0);
+}
+
+/* 11. the loader drives across */
+const vehicle = $('.loader-v');
+vehicle.innerHTML = HAVE.cut.includes('loader') ? '<div style="position:relative;line-height:0"><img src="loader.png" alt="Wheel loader" style="width:100%">' +
+  [[170, 414], [450.5, 413]].map(([x, y]) => { const r = 70, W = 702, H = 486, d = 2 * r;
+    return `<i class="wh" style="position:absolute;left:${(x - r) / W * 100}%;top:${(y - r) / H * 100}%;width:${d / W * 100}%;aspect-ratio:1;border-radius:50%;background:url(loader.png) ${(x - r) / (W - d) * 100}% ${(y - r) / (H - d) * 100}% / ${W / d * 100}% auto"></i>`; }).join('') + '</div>' :
+  `<svg viewBox="0 0 640 340" style="width:100%" role="img" aria-label="Wheel loader"><path d="M392 150h60l70-52 34 34-84 78h-86z" fill="#132047"/><path d="m516 66 108 20-14 74-62-14z" fill="#16265c" stroke="#0b1330" stroke-width="6"/><path d="M40 178q0-28 28-28h140l14 26h170v82H40z" fill="#16265c"/><path d="M196 40h128l24 136H186z" fill="#132047"/><path d="M212 58h96l16 100H206z" fill="#9db4e8"/><rect x="190" y="28" width="142" height="16" rx="6" fill="#0b1330"/><path d="M40 214h352v18H40z" fill="#d4f25a"/><rect x="84" y="110" width="14" height="44" fill="#0b1330"/>` +
+  [[130, 262], [392, 262]].map(([x, y]) => `<g class="wh" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="72" fill="#14161c"/><circle cx="${x}" cy="${y}" r="36" fill="#d4f25a"/><path d="M${x - 34} ${y}h68M${x} ${y - 34}v68" stroke="#132047" stroke-width="9"/></g>`).join('') + '</svg>';
+const liftEl = $('#s-lift'), wipe = $('.wipe');
+function lifting(p) {
+  const cross = ease(span(p, 0, .55));
+  const end = innerWidth < 760 ? 7 : 46;
+  vehicle.style.left = lerp(-90, end, cross) + 'vw';
+  // turn the wheels as far as the ground they cover
+  const turn = cross * (end + 90) / 100 * innerWidth / (Math.PI * vehicle.offsetWidth * 140 / 702) * 360;
+  wipe.style.clipPath = `inset(0 0 0 ${ease(span(p, .22, .5)) * 100}%)`;
+  vehicle.querySelectorAll('.wh').forEach(w => w.style.transform = `rotate(${turn}deg)`);
+  vehicle.style.transform = `translateY(${-ease(span(p, .65, 1)) * 8}vh)`;
+}
+
+/* counting numbers */
+const counter = new IntersectionObserver(list => list.forEach(e => {
+  if (!e.isIntersecting) return; counter.unobserve(e.target);
+  const to = +e.target.dataset.to, s = performance.now();
+  const step = now => { const t = clamp((now - s) / 1100); e.target.textContent = Math.round(to * ease(t)).toLocaleString('en-US'); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .4 });
+$$('main > section:not(.pin) [data-to]').forEach(n => counter.observe(n));
+
+function frame(t) {
+  if (near(heroEl)) hero(t);
+  if (near(truckEl)) drive(prog(truckEl));
+  if (near(buildEl) && !flying) build(prog(buildEl));
+  if (near(roomEl)) room(prog(roomEl), t);
+  if (near(liftEl)) lifting(prog(liftEl));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body></html>

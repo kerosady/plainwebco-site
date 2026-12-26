@@ -1,55 +1,88 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plain Web Co | Websites you own, East Brunswick NJ</title>
+<meta name="claude:search" content="Plain Web Co business website with price plans for local businesses in New Jersey. Navy and white layout with lime highlights.">
 <meta name="description" content="Plain Web Co builds websites for local businesses. One-time price, you own it, no required monthly fee.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#eef1f6;--white:#fff;--ink:#132047;--blue:#2740d6;--mark:#d4f25a;--soft:#4a5578}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}html,body{overflow-x:clip}
 body{font:18px/1.6 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 .wrap{max-width:1060px;margin:auto;padding:0 24px}
 a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
-header strong{font-size:22px;font-weight:800}nav{display:flex;gap:26px}nav a{color:var(--ink);text-decoration:none}
-h1{font-size:clamp(42px,7vw,80px);line-height:1.02;letter-spacing:-.025em;font-weight:800}
-h2{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.015em;font-weight:800;margin-bottom:18px}
-h3{font-size:21px;font-weight:800}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:40px;padding-bottom:88px}
-.lead{font-size:21px;margin:22px 0 30px;max-width:30em;color:var(--soft)}
-.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px}
-.receipt{background:var(--white);padding:30px 28px 38px;box-shadow:0 18px 40px rgba(19,32,71,.14);
+header strong{font-size:22px;font-weight:600}nav{display:flex;gap:24px}nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;position:relative}
+h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}h1 span{display:block}
+h2{font-size:clamp(30px,3.6vw,40px);line-height:1.15;letter-spacing:-.01em;font-weight:600;margin-bottom:16px;text-wrap:balance}
+h3{font-size:20px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:32px;padding-bottom:80px}
+.lead{font-size:20px;margin:24px 0 32px;max-width:30em;color:var(--soft)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;transition:background-color .2s,transform .2s}
+.btn:hover{background:#1d2fa8}.btn:active{transform:scale(.98)}
+.receipt{background:var(--white);padding:28px 28px 40px;box-shadow:0 18px 40px rgba(19,32,71,.14);
  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
-.row{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:2px dotted #c3cadb}
+.row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:2px dotted #c3cadb}
 .row b{text-align:right;font-weight:600}
-.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;font-weight:800;font-size:20px}
-.total mark{background:var(--mark);color:var(--ink);padding:2px 10px;font-size:34px}
-.receipt p{font-size:15px;color:var(--soft);margin-top:10px}
-.print .row,.print .total{animation:print .4s ease both;animation-delay:calc(var(--i)*.22s + .3s)}
-@keyframes print{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
-section.band{padding:76px 0}.white{background:var(--white)}.dark{background:var(--ink);color:#fff}.dark a{color:var(--mark)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;font-weight:600;font-size:20px}
+.total mark{background:var(--mark);color:var(--ink);padding:0 12px;font-size:32px;font-weight:800}
+.receipt p{font-size:15px;color:var(--soft);margin-top:12px}
+.print .row,.print .total{animation:rise .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.06s)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section.band{padding:80px 0}.white{background:var(--white)}.dark{background:var(--ink);color:#fff}.dark a{color:var(--mark)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .price{font-size:46px;font-weight:800;line-height:1.1}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:14px}.steps h3::before{content:counter(s) ". "}
-.plans{margin-top:24px}.plan{display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:20px;padding:18px 0;border-top:1px solid #c3cadb}.plan b{text-align:right}
-details{border-bottom:1px solid #c3cadb;padding:16px 0}summary{cursor:pointer;font-weight:600}details p{padding-top:10px;max-width:40em;color:var(--soft)}
-footer{padding:36px 0;font-size:16px}
-@media(max-width:760px){nav{display:none}.hero,.two{grid-template-columns:1fr;gap:36px}.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr;gap:4px}.plan b{text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print .row,.print .total{animation:none}}
+.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:16px}.steps h3::before{content:counter(s) ". "}
+.plans{margin-top:24px}.plan{display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:20px;padding:16px 0;border-top:1px solid #c3cadb}.plan b{text-align:right}
+details{border-bottom:1px solid #c3cadb;padding:16px 0}summary{cursor:pointer;font-weight:600;padding:4px 0}details p{padding-top:8px;max-width:40em;color:var(--soft)}details[open] p{animation:rise .25s ease-out}
+footer{padding:32px 0;font-size:16px}
+.intro{color:var(--soft);margin-bottom:32px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.tier{display:flex;flex-direction:column;gap:14px;border:1px solid #c3cadb;border-radius:16px;padding:32px 24px 24px;background:var(--white)}
+.tier .price{font-size:40px}.tier .price small{font-size:19px;font-weight:600}
+.tier ul{padding-left:20px;font-size:16px;flex:1}.tier li{margin:4px 0}.tier{transition:border-color .2s}.tier:not(.pick):hover{border-color:var(--blue)}
+.tier .btn{text-align:center}
+.pick{border:3px solid var(--blue);box-shadow:0 20px 40px rgba(19,32,71,.14);position:relative;transform:translateY(-10px)}
+.flag{position:absolute;top:-16px;left:20px;background:var(--mark);font-weight:600;font-size:15px;padding:4px 12px;border-radius:8px}
+.tier.big{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.btn.line:hover{background:#e8ebfb}
+.dark a.btn.mark,.btn.mark{background:var(--mark);color:var(--ink)}.btn.mark:hover{background:#c5e63f}
+@media(max-width:900px){.tiers{grid-template-columns:1fr;gap:28px}.pick{transform:none}}
+@media(max-width:760px){header>nav{display:none}.menu{display:block}.menu summary{list-style:none;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:40;flex-direction:column;gap:0;min-width:208px;padding:8px;background:var(--white);border:1px solid #c3cadb;border-radius:12px;box-shadow:0 12px 32px rgba(19,32,71,.18)}.menu nav a{padding:12px}.menu[open] nav{animation:rise .2s ease-out}details.menu{border:0;padding:0}.hero,.two{grid-template-columns:1fr;gap:36px}.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr;gap:4px}.plan b{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print .row,.print .total,details[open] p,.menu[open] nav{animation:none}.btn,.tier{transition:none}.btn:active{transform:none}}
 </style></head><body>
-<header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></header>
+<header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Page menu"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></details></header>
 <main>
 <div class="wrap hero"><div>
-<h1>Pay for your website once. Then it's yours.</h1>
+<h1><span>Pay for your website once.</span> <span>Then it's yours.</span></h1>
 <p class="lead">Custom websites for local businesses in and around East Brunswick, New Jersey. No required monthly fee to us.</p>
 <a class="btn" href="#contact">Ask about your website</a></div>
 <div class="receipt print" aria-label="What a one-page website includes">
-<div class='row' style='--i:0'><span>Custom design</span><b>Included</b></div><div class='row' style='--i:1'><span>Phone and computer layouts</span><b>Included</b></div><div class='row' style='--i:2'><span>Contact features</span><b>Included</b></div><div class='row' style='--i:3'><span>Basic search setup</span><b>Included</b></div><div class='row' style='--i:4'><span>Two rounds of revisions</span><b>Included</b></div><div class='row' style='--i:5'><span>Source files and handover</span><b>Included</b></div><div class='row' style='--i:6'><span>Monthly fee to us</span><b>Not required</b></div>
-<div class="total" style="--i:7"><span>One-page website</span><mark>$1,200</mark></div>
+<div class='row' style='--i:0'><span>Custom design</span><b>Included</b></div><div class='row' style='--i:1'><span>Smooth animations</span><b>Included</b></div><div class='row' style='--i:2'><span>Phone and computer layouts</span><b>Included</b></div><div class='row' style='--i:3'><span>Contact features</span><b>Included</b></div><div class='row' style='--i:4'><span>Basic search setup</span><b>Included</b></div><div class='row' style='--i:5'><span>Two rounds of revisions</span><b>Included</b></div><div class='row' style='--i:6'><span>Source files and handover</span><b>Included</b></div><div class='row' style='--i:7'><span>Monthly fee to us</span><b>Not required</b></div>
+<div class="total" style="--i:8"><span>One-page website</span><mark>$1,200</mark></div>
 <p>Domain and hosting are separate, paid to their providers.</p></div></div>
 
 <section class="band white" id="prices"><div class="wrap">
-<div class="two"><div><h2>One-page website</h2><div class="price">$1,200</div><p>One time. Good for a shop that needs its services, hours, location and contact details in one place.</p></div>
-<div><h2>About five pages</h2><div class="price">$1,800 to $2,500</div><p>One time, with the same inclusions. For businesses with several services or more to explain.</p></div></div>
+<h2>Choose your website</h2>
+<p class="intro">Each is a one-time price. Monthly care is optional.</p>
+<div class="tiers">
+<article class="tier pick" aria-label="One page, recommended">
+<p class="flag">Recommended for most shops</p>
+<h3>One page</h3><div class="price">$1,200</div>
+<p>Your services, hours, location and contact details in one clear place.</p>
+<ul><li>Custom design</li><li>Clean, smooth animations</li><li>Phone and computer layouts</li><li>Contact features and basic search setup</li><li>Two rounds of revisions</li><li>Source files and handover</li></ul>
+<a class="btn" href="#contact">Ask about one page</a></article>
+<article class="tier">
+<h3>About five pages</h3><div class="price">$1,800<small> to $2,500</small></div>
+<p>For businesses with several services or more to explain.</p>
+<ul><li>Everything in one page</li><li>A page for each main topic</li><li>Menus between pages</li><li>Room to grow</li></ul>
+<a class="btn line" href="#contact">Ask about five pages</a></article>
+<article class="tier big">
+<h3>Interactive building</h3><div class="price"><small>From </small>$6,000</div>
+<p>For larger businesses. Visitors click a part of your building and fly inside.</p>
+<ul><li>A full website of about five pages</li><li>A large picture of your own building</li><li>Parts that light up and fly you into that room</li><li>We photograph your building and rooms</li><li>Works with a mouse or a finger</li><li>Timeline agreed in writing</li></ul>
+<a class="btn mark" href="building.html">See the sample site</a></article>
+</div>
 <h2 style="margin-top:64px">Extras, only if you want them</h2><div class="two"><div><div class='row'><span>Additional page</span><b>$150</b></div><div class='row'><span>Online booking</span><b>$250 plus the tool's fees</b></div><div class='row'><span>Menu or service catalog</span><b>$200</b></div><div class='row'><span>Advanced contact form</span><b>$150</b></div><div class='row'><span>Photo gallery</span><b>$150</b></div></div><div><div class='row'><span>Additional animations</span><b>$150</b></div><div class='row'><span>Advanced design features</span><b>From $300</b></div><div class='row'><span>New service announcement</span><b>$100</b></div><div class='row'><span>Website redesign</span><b>From $900</b></div><div class='row'><span>Two extra revision rounds</span><b>$150</b></div></div></div>
 <p style="margin-top:28px">Seasonal or event updates can be ordered one at a time: simple $75, standard $200, complex from $400.</p>
 </div></section>
@@ -62,11 +95,17 @@ footer{padding:36px 0;font-size:16px}
 <h2 style="margin-top:64px">Want us to look after it?</h2><p>Monthly plans are optional. Start now, later or never, and cancel with 30 days' notice.</p>
 <div class="plans"><div class='plan'><h3>Hosting</h3><p>Hosting and security updates for the hosting setup.</p><b>$25 a month</b></div><div class='plan'><h3>Care</h3><p>Technical maintenance, security updates, support with a reply within 2 business days, and up to 2 minor changes a month of 30 minutes each.</p><b>$75 a month, or $90 with hosting</b></div><div class='plan'><h3>Care and seasonal</h3><p>Everything in Care, plus up to 4 simple or standard seasonal or promotional updates a year.</p><b>$125 a month, or $140 with hosting</b></div></div></div></section>
 
-<section class="band white" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Do I have to pay every month to us?</summary><p>No. The website is a one-time purchase. Your domain and hosting are paid to their providers, and our monthly plans are optional.</p></details><details><summary>What do I own?</summary><p>After final payment, the custom design and code written for you are yours. Fonts, stock images and third-party tools stay under their own licenses. You can move the site or hire someone else.</p></details><details><summary>How long does it take?</summary><p>The first design comes 5 business days after the deposit and your materials arrive, or 10 for about five pages. The finished site follows 5 business days after your feedback.</p></details><details><summary>How do I pay?</summary><p>Half before work starts and half when you approve the finished site, before handover. Nothing starts until you approve the scope and price in writing.</p></details><details><summary>Will I show up first on Google?</summary><p>No one can promise that. We set up page titles, descriptions and your sitemap so search engines can read the site.</p></details></div></section>
+<section class="band white" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Do I have to pay every month to us?</summary><p>No. The website is a one-time purchase. Your domain and hosting are paid to their providers, and our monthly plans are optional.</p></details><details><summary>What do I own?</summary><p>After final payment, the custom design and code written for you are yours. Fonts, stock images and third-party tools stay under their own licenses. You can move the site or hire someone else.</p></details><details><summary>How long does it take?</summary><p>The first design comes 5 business days after the deposit and your materials arrive, or 10 for about five pages. The finished site follows 5 business days after your feedback. An interactive building takes longer, and we agree its dates in writing first.</p></details><details><summary>How do I pay?</summary><p>Half before work starts and half when you approve the finished site, before handover. Nothing starts until you approve the scope and price in writing.</p></details><details><summary>Will I show up first on Google?</summary><p>No one can promise that. We set up page titles, descriptions and your sitemap so search engines can read the site.</p></details></div></section>
 
 <section class="band dark" id="contact"><div class="wrap"><h2>Get in touch</h2>
 <p>Plain Web Co is local, and we're happy to stop by your business.</p>
 <p style="margin-top:18px">Phone: 551-260-1892<br>Email: hello@plainwebco.com<br>Mail: 22 Merrill Ave, East Brunswick, NJ 08816</p></div></section>
 </main>
 <footer class="wrap">Plain Web Co, East Brunswick, New Jersey</footer>
+<script>
+(() => { const m = document.getElementById('menu');
+  document.addEventListener('click', e => { if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+})();
+</script>
 </body></html>
