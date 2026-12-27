@@ -34,7 +34,7 @@ button{font:inherit;cursor:pointer}
 #loader.out .mid{opacity:0}
 
 /* 2-3 hero */
-#s-hero{height:320vh}
+#s-hero{height:210vh}
 #s-hero .view{background:var(--white)}
 .tower-crane{position:absolute;left:0;bottom:-2%;height:100%;width:auto;mix-blend-mode:multiply;filter:brightness(1.04)}
 .logo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
@@ -47,7 +47,7 @@ button{font:inherit;cursor:pointer}
 .rig svg{display:block;flex:none}
 
 /* 4-5 truck */
-#s-truck{height:700vh}
+#s-truck{height:400vh}
 #s-truck .view{background:var(--white)}
 .lorry{position:absolute;inset:0;overflow:hidden}
 .lorry canvas,.lorry img{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100vw,177.8vh);aspect-ratio:16/9;filter:brightness(1.1)}
@@ -70,7 +70,7 @@ button{font:inherit;cursor:pointer}
 .dark{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
 
 /* 6-9 build */
-#s-build{height:900vh}
+#s-build{height:500vh}
 #s-build .view{background:var(--night);color:#fff}
 .frame{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%)}
 .zoom{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.65,0,.85,.5),filter .9s ease-in .2s}
@@ -95,7 +95,7 @@ button{font:inherit;cursor:pointer}
 .tunnel .t,.tunnel .b{background:repeating-linear-gradient(0deg,#16244f 0 14px,#0d1736 14px 24px)}
 
 /* 10 room */
-#s-room{height:1800vh}
+#s-room{height:950vh}
 #s-room .view{background:var(--night);color:#fff}
 .roomzoom{position:absolute;inset:0;will-change:transform}
 .roomzoom>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
@@ -106,7 +106,7 @@ button{font:inherit;cursor:pointer}
 .soon{position:absolute;right:16px;bottom:16px;background:var(--mark);color:var(--ink);font-size:13px;font-weight:600;border-radius:8px;padding:4px 10px}
 
 /* 11 lifting */
-#s-lift{height:320vh}
+#s-lift{height:210vh}
 #s-lift .view{background:var(--paper)}
 .ghostsite{position:absolute;right:4%;bottom:0;height:90%;filter:grayscale(1) contrast(.8) brightness(1.5);opacity:.28}
 .stripe{position:absolute;top:-10%;bottom:-10%;left:58%;width:14vw;background:var(--blue);transform:skewX(-14deg)}
@@ -486,9 +486,9 @@ function room(p, t) {
   layers.forEach((l, i) => {
     l.style.opacity = i === 0 ? 1 : clamp((at - start) / .5);
     const c = clips[i], u = (at - start) / weights[i];
-    if (c) c.photo.style.opacity = l.style.opacity * (1 - clamp((u - .22) / .08));
+    if (c) c.photo.style.opacity = l.style.opacity * (1 - clamp(u / .1));
     if (c && c.sheet.complete && c.sheet.naturalWidth) {
-      const k = Math.round(clamp((u - .26) / .74) * (c.frames - 1));
+      const k = Math.round(clamp(u) * (c.frames - 1));
       if (k !== c.last) { c.ctx.drawImage(c.sheet, k % 5 * FW, Math.floor(k / 5) * FH, FW, FH, 0, 0, FW, FH); c.last = k; }
     }
     start += weights[i];
