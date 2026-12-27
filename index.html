@@ -53,7 +53,20 @@ footer{padding:32px 0;font-size:16px}
 .write{display:grid;gap:14px}.write label{display:grid;gap:4px;font-weight:600;font-size:16px}
 .write input,.write textarea{font:inherit;color:var(--ink);background:var(--white);border:1px solid #c3cadb;border-radius:8px;padding:10px 12px;width:100%}
 .write textarea{resize:vertical}.write :focus-visible{outline:3px solid var(--mark)}.write button{font:inherit;font-weight:600;border:0;cursor:pointer;justify-self:start}
-.write .hp,.write [hidden]{display:none}.write fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.write legend{font-weight:600;font-size:16px;margin-bottom:4px;padding:0}.write .pick{display:flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:1px solid #c3cadb;border-radius:8px;padding:9px 14px;cursor:pointer}.write .pick input{width:auto;margin:0}.write p{font-size:15px}
+.write .hp,.write [hidden]{display:none}
+.kind{display:grid;gap:6px;font-weight:600;font-size:16px}.write label.sw{display:flex;align-items:center;gap:12px;justify-self:start;cursor:pointer;padding:4px 0}
+.write .sw input{appearance:none;-webkit-appearance:none;width:58px;height:32px;padding:0;border:0;border-radius:16px;background:#6b7699;position:relative;cursor:pointer;transition:background-color .25s}
+.sw input::before{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.6,1),background-color .25s}
+.write .sw input:checked{background:var(--mark)}.sw input:checked::before{transform:translateX(26px);background:var(--ink)}
+.sw span{opacity:.6;transition:opacity .2s}.sw span:first-child:has(+input:not(:checked)),.sw input:checked+span{opacity:1}
+/* scroll animations: classes are added by script, so the page shows fully without it */
+.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0);z-index:50;pointer-events:none}
+.rv{opacity:0;translate:0 36px;transition:opacity .6s ease var(--d,0s),translate .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv.side{translate:-40px 0}.rv.other{translate:40px 0}.rv.tier{translate:0 56px;scale:.94}.rv.in{opacity:1;translate:none;scale:none}
+.steps li{position:relative;border-top:0;padding-top:20px}.steps li::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--ink);transform-origin:left;transition:transform .7s ease var(--d,0s)}
+.steps li.rv:not(.in)::before{transform:scaleX(0)}
+@media(prefers-reduced-motion:reduce){.bar{display:none}.sw input,.sw input::before,.sw span{transition:none!important}}
+.write p{font-size:15px}
 </style></head><body>
 <header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Page menu"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></details></header>
 <main>
@@ -111,9 +124,8 @@ footer{padding:32px 0;font-size:16px}
 <label>Business name<input name="business" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-<fieldset><legend>Is your business online or in a physical store?</legend>
-<label class="pick"><input type="radio" name="kind" value="Online only" required>Online only</label>
-<label class="pick"><input type="radio" name="kind" value="Physical store">Physical store</label></fieldset>
+<div class="kind"><span>Do you have a physical store?</span>
+<label class="sw"><span>Online</span><input type="checkbox" role="switch" name="kind" value="Physical store" aria-label="Physical store"><span>Physical store</span></label></div>
 <label class="where" hidden>Store address or town<input name="location" autocomplete="street-address" maxlength="150" disabled></label>
 <label>How can we help?<textarea name="message" rows="4" maxlength="3700" required></textarea></label>
 <button class="btn mark" type="submit">Send message</button>
@@ -139,7 +151,7 @@ footer{padding:32px 0;font-size:16px}
   const complain = (el, text) => { el.setCustomValidity(text); el.reportValidity(); };
   f.addEventListener('input', e => e.target.setCustomValidity(''));
   const where = f.querySelector('.where'), place = f.elements.location;
-  const showPlace = () => { const shop = f.elements.kind.value === 'Physical store';
+  const showPlace = () => { const shop = f.elements.kind.checked;
     where.hidden = !shop; place.disabled = !shop; place.required = shop; };
   f.addEventListener('change', showPlace);
   f.addEventListener('reset', () => setTimeout(showPlace));
@@ -153,12 +165,30 @@ footer{padding:32px 0;font-size:16px}
     try {
       const data = new URLSearchParams(new FormData(f));
       // Sent inside the message so the Google script does not need changing.
-      data.set('message', 'Business: ' + data.get('kind') + (place.disabled ? '' : '\nStore location: ' + place.value.trim()) + '\n\n' + data.get('message'));
+      data.set('message', 'Business: ' + (place.disabled ? 'Online only' : 'Physical store') + (place.disabled ? '' : '\nStore location: ' + place.value.trim()) + '\n\n' + data.get('message'));
       const r = await fetch(f.action, { method: 'POST', body: data });
       if ((await r.text()).trim() !== 'ok') throw new Error('not sent');
       f.reset(); status.textContent = 'Thanks, your message was sent. Check your email for our reply.';
     } catch { status.textContent = 'Your message did not send. Please email hello@plainwebco.com.'; }
     btn.disabled = false; });
+})();
+(() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const bar = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bar' }));
+  const receipt = document.querySelector('.receipt'), wide = matchMedia('(min-width: 761px)');
+  const move = () => { const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    receipt.style.translate = wide.matches ? '0 ' + Math.min(scrollY, 700) * -0.08 + 'px' : ''; };
+  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
+  const seen = new IntersectionObserver(list => list.forEach(x => { if (!x.isIntersecting) return;
+    const el = x.target; seen.unobserve(el); el.classList.add('in');
+    // hand the element back to its normal hover styles once it has arrived
+    setTimeout(() => el.classList.remove('rv', 'in', 'side', 'other'), 1600); }), { rootMargin: '0px 0px -8% 0px' });
+  const show = (selector, step, extra) => document.querySelectorAll(selector).forEach((el, i) => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.style.setProperty('--d', (i % 5) * step + 's'); el.classList.add('rv'); if (extra) el.classList.add(extra); seen.observe(el); });
+  show('section h2, .intro', 0); show('.tier', .14); show('#prices .row', .08, 'side'); show('#prices h2 ~ p:not(.intro)', 0);
+  show('.steps li', .18); show('#how h2 ~ p', 0); show('.plan', .12, 'side'); show('#questions details', .09, 'side');
+  show('#contact .two > div', 0, 'side'); show('#contact form', .12, 'other');
 })();
 </script>
 </body></html>
