@@ -22,8 +22,35 @@ Prompt that worked for video 2:
 ## Putting it live
 1. Check at computer and phone size. Nothing goes live without the owner's yes.
 2. Upload to `github.com/kerosady/plainwebco-site/upload/main` and commit to main. 10 MB per file.
-3. Compare the live files with the local ones and open the page.
+3. Before uploading, confirm the live files equal your last copy. After, wait a minute or two, compare the live files with the local ones and open the page.
 4. Only AVIF animation files are live. Very old devices will not show the moving parts.
+
+## Buttons and scroll movement (settled after trying more)
+Glowing, looping shine, wobble, dot bursts, cards sliding in from the sides, a drifting receipt and a top progress bar were all tried, then removed: together they looked generic. What stayed:
+- Buttons rise 2px on hover (`translate:0 -2px`) and press to `scale:.97`. Colors change in .15s.
+- Green buttons get ONE quick shine on hover (a `::after` stripe moving across in .5s). Nothing runs on its own.
+- Sections fade up 12px once as you scroll (`.rv` then `.in`, added by script so the page shows without it).
+- Hover effects sit inside `@media(hover:hover)`; everything is off with reduced motion.
+
+## Scroll scene speed
+On `building.html` the `PACE` map sets each scene's height. About 5 wheel scrolls (70% of the screen height) per thing shown felt right: not rushed, not slow.
+
+## Contact form with no server (free)
+1. A Google Apps Script web app (deployed by the owner: run as me, access Anyone) receives the form, emails the business inbox and sends the writer a fixed confirmation.
+2. The page checks the phone format and that the email's domain can receive mail (`https://dns.google/resolve`).
+3. A hidden trap field catches simple bots.
+4. A switch "Online / Physical store" shows a required store-location box.
+5. After editing the script: Manage deployments, then New version, or the old code keeps running.
+6. A text alert through a phone carrier's email-to-text address never arrived in testing. Rely on email.
+Say on the Privacy page where the form data goes.
+
+## Checking for a generic look (unslop)
+1. List the signs on every page, show them with a short direction, and wait for a yes.
+2. Keep the brand colors, font and section order.
+3. Read the words too: grammar, repeated lines, and claims that are not true yet.
+
+## Names on the price plans
+The top plan is "Interactive website". "Preview" means only the free look before paying, so no plan is called that. Use the same plan names on the home page, Terms and any document a customer gets.
 
 ## What the pages should be like
 - One sale first; monthly care is always optional.
@@ -33,7 +60,7 @@ Prompt that worked for video 2:
 - Never invent reviews, numbers or logos.
 
 ## Working with the owner
-Short, plain answers, one step at a time. Numbered steps, the exact prompt to paste, and show which picture to attach. Free tools only.
+Short, plain answers, one step at a time. Numbered steps, the exact prompt to paste, and show which picture to attach. Free tools only. Show changes in a preview first. If the owner asks for an effect that may look generic, say so plainly and let them choose.
 
 ## What went wrong before, and the fix
 | Problem | Fix |
