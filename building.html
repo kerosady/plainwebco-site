@@ -159,6 +159,17 @@ button{font:inherit;cursor:pointer}
 .row{gap:20px}
 }
 @media(prefers-reduced-motion:reduce){#loader{display:none}.hang{animation:none}.zoom{transition:none}}
+/* quiet hover and press */
+.btn,.note button,.quit{transition:background-color .15s,color .15s,scale .12s}
+.btn:active,.note button:active,.quit:active{scale:.97}
+@media(hover:hover){.btn:hover{background:#c5e63f;color:var(--ink)}.note button:hover{background:var(--mark)}.quit:hover{background:var(--blue)}}
+@media(prefers-reduced-motion:reduce){.btn,.note button,.quit{transition:none}.btn:active,.note button:active,.quit:active{scale:none}}
+/* slight hover: a 2px rise, and one quick shine on green buttons */
+.btn,.note button,.quit{transition:background-color .15s,color .15s,translate .15s ease-out,transform .12s,scale .12s}
+.btn:not(.hang .btn){position:relative;overflow:hidden}
+.btn:not(.hang .btn)::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);pointer-events:none}
+@media(hover:hover){.btn:hover,.note button:hover,.quit:hover{translate:0 -2px}.btn:not(.hang .btn):hover::after{left:130%;transition:left .5s ease-out}}
+@media(prefers-reduced-motion:reduce){.btn,.note button,.quit{transition:none}.btn:hover,.note button:hover,.quit:hover{translate:none}.btn:not(.hang .btn)::after{display:none}}
 </style>
 </head><body>
 
@@ -188,14 +199,14 @@ button{font:inherit;cursor:pointer}
 <section class="pin" id="s-truck" aria-label="What we do"><div class="view">
 <div class="lorry" role="img" aria-label="A Kaviro truck drives in, turns, and opens its rear doors"><canvas id="truck-drive" width="640" height="360"></canvas><canvas id="truck-doors" width="640" height="360"></canvas></div>
 <div class="deck"><div class="track">
-<h2>We engineer, lift and build the <em>structures</em> that hold cities up.</h2>
+<h2>Steel, concrete and civil work from one <em>crew.</em></h2>
 <svg width="260" height="190" viewBox="0 0 260 190" fill="none" stroke="#fff" stroke-width="2" role="img" aria-label="Drawing of a steel beam section"><path d="M50 30h160v20h-68v90h68v20H50v-20h68V50H50z"/><path d="M50 14h160M50 8v12M210 8v12M230 30v130M224 30h12M224 160h12" stroke="#d4f25a"/><text x="130" y="185" fill="#c9d0ea" stroke="none" font-size="13" text-anchor="middle">Beam section HEB 300</text></svg>
 <div class="ghost">Steel structures<i>&#9632;</i><span>Concrete</span><i>&#9632;</i>Civil</div>
 <div class="card"><h3>Steel structures</h3><p>Frames, beams and roofs.</p></div>
 <div class="card lime"><h3>Concrete</h3><p>Foundations to the top slab.</p></div>
 <div class="card blue"><h3>Civil works</h3><p>Roads, drainage and site prep.</p></div>
 <div class="nums"><div><b data-to="120">0</b>projects</div><div><b data-to="17">0</b>years</div><div><b data-to="86">0</b>people</div></div>
-<div><h2>Got something heavy to <em>raise?</em></h2><p style="margin-top:18px"><a class="btn" href="index.html#contact">Start a project</a></p></div>
+<div><h2>Have a project in <em>mind?</em></h2><p style="margin-top:18px"><a class="btn" href="index.html#contact">Start a project</a></p></div>
 </div></div>
 <div class="dark"></div>
 </div></section>

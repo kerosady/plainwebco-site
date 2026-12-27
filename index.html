@@ -56,17 +56,24 @@ footer{padding:32px 0;font-size:16px}
 .write .hp,.write [hidden]{display:none}
 .kind{display:grid;gap:6px;font-weight:600;font-size:16px}.write label.sw{display:flex;align-items:center;gap:12px;justify-self:start;cursor:pointer;padding:4px 0}
 .write .sw input{appearance:none;-webkit-appearance:none;width:58px;height:32px;padding:0;border:0;border-radius:16px;background:#6b7699;position:relative;cursor:pointer;transition:background-color .25s}
-.sw input::before{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.6,1),background-color .25s}
+.sw input::before{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s ease-out,background-color .2s}
 .write .sw input:checked{background:var(--mark)}.sw input:checked::before{transform:translateX(26px);background:var(--ink)}
 .sw span{opacity:.6;transition:opacity .2s}.sw span:first-child:has(+input:not(:checked)),.sw input:checked+span{opacity:1}
-/* scroll animations: classes are added by script, so the page shows fully without it */
-.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0);z-index:50;pointer-events:none}
-.rv{opacity:0;translate:0 36px;transition:opacity .6s ease var(--d,0s),translate .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.rv.side{translate:-40px 0}.rv.other{translate:40px 0}.rv.tier{translate:0 56px;scale:.94}.rv.in{opacity:1;translate:none;scale:none}
-.steps li{position:relative;border-top:0;padding-top:20px}.steps li::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--ink);transform-origin:left;transition:transform .7s ease var(--d,0s)}
-.steps li.rv:not(.in)::before{transform:scaleX(0)}
-@media(prefers-reduced-motion:reduce){.bar{display:none}.sw input,.sw input::before,.sw span{transition:none!important}}
+/* one gentle fade on scroll; added by script, so the page shows fully without it */
+.rv{opacity:0;translate:0 12px;transition:opacity .5s ease-out,translate .5s ease-out}.rv.in{opacity:1;translate:none}
+@media(prefers-reduced-motion:reduce){.sw input,.sw input::before,.sw span{transition:none!important}}
 .write p{font-size:15px}
+/* quiet hover and press: colour changes only */
+header nav a,summary,.write input,.write textarea{transition:color .15s,border-color .15s}
+header nav a:hover,#questions summary:hover{color:var(--blue)}
+.write input:not([type=checkbox]):hover,.write textarea:hover{border-color:var(--mark)}
+@media(prefers-reduced-motion:reduce){header nav a,summary,.write input,.write textarea{transition:none}}
+/* slight hover: a 2px rise, and one quick shine on green buttons */
+.btn{transition:background-color .15s,color .15s,translate .15s ease-out,transform .12s,scale .12s}
+.btn.mark{position:relative;overflow:hidden}
+.btn.mark::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);pointer-events:none}
+@media(hover:hover){.btn:hover{translate:0 -2px}.btn.mark:hover::after{left:130%;transition:left .5s ease-out}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{translate:none}.btn.mark::after{display:none}}
 </style></head><body>
 <header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Page menu"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></details></header>
 <main>
@@ -95,7 +102,7 @@ footer{padding:32px 0;font-size:16px}
 <ul><li>Everything in one page</li><li>A page for each main topic</li><li>Menus between pages</li><li>Room to grow</li></ul>
 <a class="btn line" href="#contact">Ask about five pages</a></article>
 <article class="tier big">
-<h3>Interactive building</h3><div class="price"><small>From </small>$6,000</div>
+<h3>Interactive website</h3><div class="price"><small>From </small>$6,000</div>
 <p>For larger businesses. Visitors click a part of your building and fly inside.</p>
 <ul><li>A full website of about five pages</li><li>A large picture of your own building</li><li>Parts that light up and fly you into that room</li><li>We photograph your building and rooms</li><li>Works with a mouse or a finger</li><li>Timeline agreed in writing</li></ul>
 <a class="btn mark" href="building.html">See the sample site</a></article>
@@ -108,11 +115,11 @@ footer{padding:32px 0;font-size:16px}
 <li><h3>Preview</h3><p>Tell us about your business and see a free preview of a one-page or five-page site before you pay.</p></li>
 <li><h3>Approve</h3><p>If you want it, we agree the scope and price in writing.</p></li>
 <li><h3>Review</h3><p>Ask for changes, with two rounds included.</p></li>
-<li><h3>Own it</h3><p>Pay the full price and get your files. The $6,000 building is paid half to start and half at the end.</p></li></ol>
+<li><h3>Own it</h3><p>Pay the full price and get your files. The $6,000 interactive website is paid half to start and half at the end.</p></li></ol>
 <h2 style="margin-top:64px">Want us to look after it?</h2><p>Monthly plans are optional. Start now, later or never, and cancel with 30 days' notice.</p>
-<div class="plans"><div class='plan'><h3>Hosting</h3><p>Hosting and security updates for the hosting setup.</p><b>$25 a month</b></div><div class='plan'><h3>Care</h3><p>Technical maintenance, security updates, support with a reply within 2 business days, and up to 2 minor changes a month of 30 minutes each.</p><b>$75 a month, or $90 with hosting</b></div><div class='plan'><h3>Care and seasonal</h3><p>Everything in Care, plus up to 4 simple or standard seasonal or promotional updates a year.</p><b>$125 a month, or $140 with hosting</b></div></div></div></section>
+<div class="plans"><div class='plan'><h3>Hosting</h3><p>Your website kept online, with security updates for the server.</p><b>$25 a month</b></div><div class='plan'><h3>Care</h3><p>Technical maintenance, security updates, support with a reply within 2 business days, and up to 2 minor changes a month of 30 minutes each.</p><b>$75 a month, or $90 with hosting</b></div><div class='plan'><h3>Care and seasonal</h3><p>Everything in Care, plus up to 4 simple or standard seasonal or promotional updates a year.</p><b>$125 a month, or $140 with hosting</b></div></div></div></section>
 
-<section class="band white" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Do I have to pay every month to us?</summary><p>No. The website is a one-time purchase. You pay a company for your web address, and our hosting and monthly plans are optional.</p></details><details><summary>What do I own?</summary><p>After final payment, the custom design and code written for you are yours. Fonts, stock images and third-party tools stay under their own licenses. You can move the site or hire someone else.</p></details><details><summary>How long does it take?</summary><p>For a one-page site, the preview comes 5 business days after we receive your text, photos and logo, or 10 for about five pages. The finished site follows 5 business days after your feedback. An interactive building takes longer, and we agree its dates in writing first.</p></details><details><summary>How do I pay?</summary><p>One-page and five-page sites: see a free preview, then pay the full price to own the site. Interactive building: half before work starts and half when you approve the finished site.</p></details><details><summary>Will I show up first on Google?</summary><p>No one can promise that. We set up page titles, descriptions and your sitemap so search engines can read the site.</p></details></div></section>
+<section class="band white" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Do I have to pay every month to us?</summary><p>No. The website is a one-time purchase. You pay a company for your web address, and our hosting and monthly plans are optional.</p></details><details><summary>What do I own?</summary><p>After final payment, the custom design and code written for you are yours. Fonts, stock images and third-party tools stay under their own licenses. You can move the site or hire someone else.</p></details><details><summary>How long does it take?</summary><p>For a one-page site, the preview comes 5 business days after we receive your text, photos and logo, or 10 for about five pages. The finished site follows 5 business days after your feedback. An interactive website takes longer, and we agree its dates in writing first.</p></details><details><summary>How do I pay?</summary><p>One-page and five-page sites: see a free preview, then pay the full price to own the site. Interactive website: half before work starts and half when you approve the finished site.</p></details><details><summary>Will I show up first on Google?</summary><p>No one can promise that. We set up page titles, descriptions and your sitemap so search engines can read the site.</p></details></div></section>
 
 <section class="band dark" id="contact"><div class="wrap two"><div><h2>Get in touch</h2>
 <p>Plain Web Co is local, and we're happy to stop by your business.</p>
@@ -173,22 +180,11 @@ footer{padding:32px 0;font-size:16px}
     btn.disabled = false; });
 })();
 (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const bar = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'bar' }));
-  const receipt = document.querySelector('.receipt'), wide = matchMedia('(min-width: 761px)');
-  const move = () => { const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
-    receipt.style.translate = wide.matches ? '0 ' + Math.min(scrollY, 700) * -0.08 + 'px' : ''; };
-  addEventListener('scroll', move, { passive: true }); addEventListener('resize', move); move();
   const seen = new IntersectionObserver(list => list.forEach(x => { if (!x.isIntersecting) return;
     const el = x.target; seen.unobserve(el); el.classList.add('in');
-    // hand the element back to its normal hover styles once it has arrived
-    setTimeout(() => el.classList.remove('rv', 'in', 'side', 'other'), 1600); }), { rootMargin: '0px 0px -8% 0px' });
-  const show = (selector, step, extra) => document.querySelectorAll(selector).forEach((el, i) => {
-    if (el.getBoundingClientRect().top < innerHeight) return;
-    el.style.setProperty('--d', (i % 5) * step + 's'); el.classList.add('rv'); if (extra) el.classList.add(extra); seen.observe(el); });
-  show('section h2, .intro', 0); show('.tier', .14); show('#prices .row', .08, 'side'); show('#prices h2 ~ p:not(.intro)', 0);
-  show('.steps li', .18); show('#how h2 ~ p', 0); show('.plan', .12, 'side'); show('#questions details', .09, 'side');
-  show('#contact .two > div', 0, 'side'); show('#contact form', .12, 'other');
+    setTimeout(() => el.classList.remove('rv', 'in'), 700); }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('section.band > .wrap > *').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return; el.classList.add('rv'); seen.observe(el); });
 })();
 </script>
 </body></html>
