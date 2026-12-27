@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | Plain Web Co</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eef1f6;--white:#fff;--ink:#132047;--blue:#2740d6;--mark:#d4f25a;--soft:#4a5578}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:20px}html,body{overflow-x:clip}
+body{font:18px/1.6 'Atkinson Hyperlegible Next',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.wrap{max-width:1060px;margin:auto;padding:0 24px}
+a{color:var(--blue)}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
+header strong{font-size:22px;font-weight:600}nav{display:flex;gap:24px}nav a{color:var(--ink);text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;position:relative}
+h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;letter-spacing:-.02em;font-weight:600;text-wrap:balance}h1 span{display:block}
+h2{font-size:clamp(30px,3.6vw,40px);line-height:1.15;letter-spacing:-.01em;font-weight:600;margin-bottom:16px;text-wrap:balance}
+h3{font-size:20px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:32px;padding-bottom:80px}
+.lead{font-size:20px;margin:24px 0 32px;max-width:30em;color:var(--soft)}
+.btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px;transition:background-color .2s,transform .2s}
+.btn:hover{background:#1d2fa8}.btn:active{transform:scale(.98)}
+.receipt{background:var(--white);padding:28px 28px 40px;box-shadow:0 18px 40px rgba(19,32,71,.14);
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%}
+.row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:2px dotted #c3cadb}
+.row b{text-align:right;font-weight:600}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:20px;font-weight:600;font-size:20px}
+.total mark{background:var(--mark);color:var(--ink);padding:0 12px;font-size:32px;font-weight:800}
+.receipt p{font-size:15px;color:var(--soft);margin-top:12px}
+.print .row,.print .total{animation:rise .35s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*.06s)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section.band{padding:80px 0}.white{background:var(--white)}.dark{background:var(--ink);color:#fff}.dark a{color:var(--mark)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.price{font-size:46px;font-weight:800;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:4px solid var(--ink);padding-top:16px}.steps h3::before{content:counter(s) ". "}
+.plans{margin-top:24px}.plan{display:grid;grid-template-columns:1fr 2fr 1.2fr;gap:20px;padding:16px 0;border-top:1px solid #c3cadb}.plan b{text-align:right}
+details{border-bottom:1px solid #c3cadb;padding:16px 0}summary{cursor:pointer;font-weight:600;padding:4px 0}details p{padding-top:8px;max-width:40em;color:var(--soft)}details[open] p{animation:rise .25s ease-out}
+footer{padding:32px 0;font-size:16px}
+.intro{color:var(--soft);margin-bottom:32px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.tier{display:flex;flex-direction:column;gap:14px;border:1px solid #c3cadb;border-radius:16px;padding:32px 24px 24px;background:var(--white)}
+.tier .price{font-size:40px}.tier .price small{font-size:19px;font-weight:600}
+.tier ul{padding-left:20px;font-size:16px;flex:1}.tier li{margin:4px 0}.tier{transition:border-color .2s}.tier:not(.pick):hover{border-color:var(--blue)}
+.tier .btn{text-align:center}
+.pick{border:3px solid var(--blue);box-shadow:0 20px 40px rgba(19,32,71,.14);position:relative;transform:translateY(-10px)}
+.flag{position:absolute;top:-16px;left:20px;background:var(--mark);font-weight:600;font-size:15px;padding:4px 12px;border-radius:8px}
+.tier.big{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.line{background:none;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.btn.line:hover{background:#e8ebfb}
+.dark a.btn.mark,.btn.mark{background:var(--mark);color:var(--ink)}.btn.mark:hover{background:#c5e63f}
+@media(max-width:900px){.tiers{grid-template-columns:1fr;gap:28px}.pick{transform:none}}
+@media(max-width:760px){header>nav{display:none}.menu{display:block}.menu summary{list-style:none;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:40;flex-direction:column;gap:0;min-width:208px;padding:8px;background:var(--white);border:1px solid #c3cadb;border-radius:12px;box-shadow:0 12px 32px rgba(19,32,71,.18)}.menu nav a{padding:12px}.menu[open] nav{animation:rise .2s ease-out}details.menu{border:0;padding:0}.hero,.two{grid-template-columns:1fr;gap:36px}.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr;gap:4px}.plan b{text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print .row,.print .total,details[open] p,.menu[open] nav{animation:none}.btn,.tier{transition:none}.btn:active{transform:none}}
+</style>
+<style>.legal{max-width:44em;padding-bottom:64px}.legal h2{font-size:24px;margin:32px 0 8px}.legal p,.legal ul{margin:8px 0}.legal ul{padding-left:20px}</style></head><body>
+<header class="wrap"><strong>Plain Web Co</strong><a href="index.html">Back to the home page</a></header>
+<main class="wrap legal"><h1>Privacy</h1><p>Last updated December 26, 2026</p>
+<p>This policy explains what happens to information when you visit plainwebco.com, contact us, or hear from us.</p>
+<h2>What we collect</h2><ul><li>If you email, call or write to us: your name, contact details and what you tell us.</li><li>If you hire us: the business details, text, photos and billing information needed to do the job.</li></ul>
+<p>This website has no forms, accounts, advertising or analytics of ours, and we do not set cookies.</p>
+<h2>If we email you first</h2><p>We reach out to local businesses about their websites, using business contact details that are publicly listed. Reply and ask us to stop, and we will not email you again.</p>
+<h2>Hosting and email providers</h2><p>The site is hosted on GitHub Pages, and GitHub may log visitors' IP addresses for security. Our email is provided by Zoho. Each handles information under its own privacy policy.</p>
+<h2>How we use it</h2><p>To answer you, do the work you asked for, keep business records and meet legal duties. We do not sell or rent your information.</p>
+<h2>Keeping and deleting</h2><p>We keep information only as long as we need it for those reasons. You can ask us to see, correct or delete yours by emailing us.</p>
+<h2>Changes</h2><p>If this policy changes, we update the date at the top.</p>
+<h2>Contact</h2><p>Plain Web Co, 22 Merrill Ave, East Brunswick, NJ 08816<br>Email: hello@plainwebco.com<br>Phone: 551-260-1892</p></main>
+<footer class="wrap">Plain Web Co, East Brunswick, New Jersey. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></footer>
+</body></html>
