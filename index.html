@@ -50,6 +50,10 @@ footer{padding:32px 0;font-size:16px}
 @media(max-width:900px){.tiers{grid-template-columns:1fr;gap:28px}.pick{transform:none}}
 @media(max-width:760px){header>nav{display:none}.menu{display:block}.menu summary{list-style:none;font-size:16px;padding:8px 16px;border:2px solid var(--ink);border-radius:8px}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:40;flex-direction:column;gap:0;min-width:208px;padding:8px;background:var(--white);border:1px solid #c3cadb;border-radius:12px;box-shadow:0 12px 32px rgba(19,32,71,.18)}.menu nav a{padding:12px}.menu[open] nav{animation:rise .2s ease-out}details.menu{border:0;padding:0}.hero,.two{grid-template-columns:1fr;gap:36px}.steps{grid-template-columns:1fr}.plan{grid-template-columns:1fr;gap:4px}.plan b{text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.print .row,.print .total,details[open] p,.menu[open] nav{animation:none}.btn,.tier{transition:none}.btn:active{transform:none}}
+.write{display:grid;gap:14px}.write label{display:grid;gap:4px;font-weight:600;font-size:16px}
+.write input,.write textarea{font:inherit;color:var(--ink);background:var(--white);border:1px solid #c3cadb;border-radius:8px;padding:10px 12px;width:100%}
+.write textarea{resize:vertical}.write :focus-visible{outline:3px solid var(--mark)}.write button{font:inherit;font-weight:600;border:0;cursor:pointer;justify-self:start}
+.write .hp{display:none}.write p{font-size:15px}
 </style></head><body>
 <header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Page menu"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></details></header>
 <main>
@@ -97,9 +101,20 @@ footer{padding:32px 0;font-size:16px}
 
 <section class="band white" id="questions"><div class="wrap"><h2>Questions</h2><details><summary>Do I have to pay every month to us?</summary><p>No. The website is a one-time purchase. You pay a company for your web address, and our hosting and monthly plans are optional.</p></details><details><summary>What do I own?</summary><p>After final payment, the custom design and code written for you are yours. Fonts, stock images and third-party tools stay under their own licenses. You can move the site or hire someone else.</p></details><details><summary>How long does it take?</summary><p>For a one-page site, the preview comes 5 business days after we receive your text, photos and logo, or 10 for about five pages. The finished site follows 5 business days after your feedback. An interactive building takes longer, and we agree its dates in writing first.</p></details><details><summary>How do I pay?</summary><p>One-page and five-page sites: see a free preview, then pay the full price to own the site. Interactive building: half before work starts and half when you approve the finished site.</p></details><details><summary>Will I show up first on Google?</summary><p>No one can promise that. We set up page titles, descriptions and your sitemap so search engines can read the site.</p></details></div></section>
 
-<section class="band dark" id="contact"><div class="wrap"><h2>Get in touch</h2>
+<section class="band dark" id="contact"><div class="wrap two"><div><h2>Get in touch</h2>
 <p>Plain Web Co is local, and we're happy to stop by your business.</p>
-<p style="margin-top:18px">Phone: 551-260-1892<br>Email: hello@plainwebco.com<br>Mail: 22 Merrill Ave, East Brunswick, NJ 08816</p></div></section>
+<p style="margin-top:18px">Phone: 551-260-1892<br>Email: hello@plainwebco.com<br>Mail: 22 Merrill Ave, East Brunswick, NJ 08816</p></div>
+<form class="write" action="https://formsubmit.co/hello@plainwebco.com" method="POST">
+<h3>Write to us</h3>
+<input type="hidden" name="_subject" value="New message from plainwebco.com"><input type="hidden" name="_template" value="table"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Business name<input name="business" autocomplete="organization"></label>
+<label>Email<input type="email" name="email" autocomplete="email" required></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>How can we help?<textarea name="message" rows="4" required></textarea></label>
+<button class="btn mark" type="submit">Send message</button>
+<p>Sent through FormSubmit. See our <a href="privacy.html">Privacy page</a>.</p>
+</form></div></section>
 </main>
 <footer class="wrap">Plain Web Co, East Brunswick, New Jersey. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></footer>
 <script>
