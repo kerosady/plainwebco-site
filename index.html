@@ -104,16 +104,17 @@ footer{padding:32px 0;font-size:16px}
 <section class="band dark" id="contact"><div class="wrap two"><div><h2>Get in touch</h2>
 <p>Plain Web Co is local, and we're happy to stop by your business.</p>
 <p style="margin-top:18px">Phone: 551-260-1892<br>Email: hello@plainwebco.com<br>Mail: 22 Merrill Ave, East Brunswick, NJ 08816</p></div>
-<form class="write" action="https://formsubmit.co/hello@plainwebco.com" method="POST">
+<form class="write" action="https://script.google.com/macros/s/AKfycbzo6Nbitevj0rGWQcsqSO5yqNht9kyisWAEqFzEdZABlP4VCMPTAnaeuw6sBVMs7s5o/exec" method="POST">
 <h3>Write to us</h3>
-<input type="hidden" name="_subject" value="New message from plainwebco.com"><input type="hidden" name="_template" value="table"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" autocomplete="name" required></label>
 <label>Business name<input name="business" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
-<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
 <label>How can we help?<textarea name="message" rows="4" required></textarea></label>
 <button class="btn mark" type="submit">Send message</button>
-<p>Sent through FormSubmit. See our <a href="privacy.html">Privacy page</a>.</p>
+<p class="sent" role="status"></p>
+<p>Sent through Google. See our <a href="privacy.html">Privacy page</a>.</p>
 </form></div></section>
 </main>
 <footer class="wrap">Plain Web Co, East Brunswick, New Jersey. <a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a></footer>
@@ -121,6 +122,30 @@ footer{padding:32px 0;font-size:16px}
 (() => { const m = document.getElementById('menu');
   document.addEventListener('click', e => { if (m.open && (!m.contains(e.target) || e.target.closest('a'))) m.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+})();
+(() => { const f = document.querySelector('form.write'), email = f.elements.email, phone = f.elements.phone, btn = f.querySelector('button'), status = f.querySelector('.sent');
+  const goodPhone = v => { let d = v.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) && !/^(\d)\1{9}$/.test(d) && !/^\d{3}55501\d\d$/.test(d); };
+  const takesMail = async domain => { try {
+      const r = await (await fetch('https://dns.google/resolve?type=MX&name=' + encodeURIComponent(domain), { signal: AbortSignal.timeout(4000) })).json();
+      if (r.Status === 3) return false;
+      if (r.Status !== 0) return true;
+      return (r.Answer || []).some(a => a.type === 15 && !/ \.$/.test(a.data));
+    } catch { return true; } };
+  const complain = (el, text) => { el.setCustomValidity(text); el.reportValidity(); };
+  f.addEventListener('input', e => e.target.setCustomValidity(''));
+  f.addEventListener('submit', async e => { e.preventDefault();
+    if (!goodPhone(phone.value)) return complain(phone, 'Enter a 10-digit US phone number, like 732-555-1234.');
+    btn.disabled = true;
+    const ok = await takesMail(email.value.trim().split('@').pop());
+    if (!ok) { btn.disabled = false; return complain(email, 'That email address cannot receive mail. Check the spelling.'); }
+    status.textContent = 'Sending...';
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) });
+      if ((await r.text()).trim() !== 'ok') throw new Error('not sent');
+      f.reset(); status.textContent = 'Thanks, your message was sent. Check your email for our reply.';
+    } catch { status.textContent = 'Your message did not send. Please email hello@plainwebco.com.'; }
+    btn.disabled = false; });
 })();
 </script>
 </body></html>
