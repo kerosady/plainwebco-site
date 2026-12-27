@@ -53,7 +53,7 @@ footer{padding:32px 0;font-size:16px}
 .write{display:grid;gap:14px}.write label{display:grid;gap:4px;font-weight:600;font-size:16px}
 .write input,.write textarea{font:inherit;color:var(--ink);background:var(--white);border:1px solid #c3cadb;border-radius:8px;padding:10px 12px;width:100%}
 .write textarea{resize:vertical}.write :focus-visible{outline:3px solid var(--mark)}.write button{font:inherit;font-weight:600;border:0;cursor:pointer;justify-self:start}
-.write .hp{display:none}.write p{font-size:15px}
+.write .hp,.write [hidden]{display:none}.write fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.write legend{font-weight:600;font-size:16px;margin-bottom:4px;padding:0}.write .pick{display:flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:1px solid #c3cadb;border-radius:8px;padding:9px 14px;cursor:pointer}.write .pick input{width:auto;margin:0}.write p{font-size:15px}
 </style></head><body>
 <header class="wrap"><strong>Plain Web Co</strong><nav aria-label="Page"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav><details class="menu" id="menu"><summary>Menu</summary><nav aria-label="Page menu"><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav></details></header>
 <main>
@@ -111,7 +111,11 @@ footer{padding:32px 0;font-size:16px}
 <label>Business name<input name="business" autocomplete="organization"></label>
 <label>Email<input type="email" name="email" autocomplete="email" required></label>
 <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-<label>How can we help?<textarea name="message" rows="4" required></textarea></label>
+<fieldset><legend>Is your business online or in a physical store?</legend>
+<label class="pick"><input type="radio" name="kind" value="Online only" required>Online only</label>
+<label class="pick"><input type="radio" name="kind" value="Physical store">Physical store</label></fieldset>
+<label class="where" hidden>Store address or town<input name="location" autocomplete="street-address" maxlength="150" disabled></label>
+<label>How can we help?<textarea name="message" rows="4" maxlength="3700" required></textarea></label>
 <button class="btn mark" type="submit">Send message</button>
 <p class="sent" role="status"></p>
 <p>Sent through Google. See our <a href="privacy.html">Privacy page</a>.</p>
@@ -134,14 +138,23 @@ footer{padding:32px 0;font-size:16px}
     } catch { return true; } };
   const complain = (el, text) => { el.setCustomValidity(text); el.reportValidity(); };
   f.addEventListener('input', e => e.target.setCustomValidity(''));
+  const where = f.querySelector('.where'), place = f.elements.location;
+  const showPlace = () => { const shop = f.elements.kind.value === 'Physical store';
+    where.hidden = !shop; place.disabled = !shop; place.required = shop; };
+  f.addEventListener('change', showPlace);
+  f.addEventListener('reset', () => setTimeout(showPlace));
   f.addEventListener('submit', async e => { e.preventDefault();
     if (!goodPhone(phone.value)) return complain(phone, 'Enter a 10-digit US phone number, like 732-555-1234.');
+    if (!place.disabled && !place.value.trim()) return complain(place, 'Enter your store address or town.');
     btn.disabled = true;
     const ok = await takesMail(email.value.trim().split('@').pop());
     if (!ok) { btn.disabled = false; return complain(email, 'That email address cannot receive mail. Check the spelling.'); }
     status.textContent = 'Sending...';
     try {
-      const r = await fetch(f.action, { method: 'POST', body: new URLSearchParams(new FormData(f)) });
+      const data = new URLSearchParams(new FormData(f));
+      // Sent inside the message so the Google script does not need changing.
+      data.set('message', 'Business: ' + data.get('kind') + (place.disabled ? '' : '\nStore location: ' + place.value.trim()) + '\n\n' + data.get('message'));
+      const r = await fetch(f.action, { method: 'POST', body: data });
       if ((await r.text()).trim() !== 'ok') throw new Error('not sent');
       f.reset(); status.textContent = 'Thanks, your message was sent. Check your email for our reply.';
     } catch { status.textContent = 'Your message did not send. Please email hello@plainwebco.com.'; }
